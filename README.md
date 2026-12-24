@@ -1,15 +1,8 @@
 # AI MIDI Composer
 
-> Status: work in progress. The plugin generates, imports, and varies
-> MIDI clips, using a real AI provider. It has not run in a real DAW
-> yet, only in headless validators. See `TODO.md` for the full plan,
-> and section 9 for the manual tests still open.
-
 ## What this project is
 
 This project builds an open source plugin. The plugin creates MIDI data from text prompts. The plugin uses AI language models to do this. The plugin is written in Rust.
-
-Read `TODO.md` for the full feature plan and the build phases.
 
 ## Supported platforms
 
@@ -20,7 +13,7 @@ Windows is not a target for this project right now.
 
 ## Plugin formats
 
-The plugin builds as a CLAP plugin and as a VST3 plugin. AU and AAX are not part of this project yet. See `TODO.md`, section 4, for the reasons.
+The plugin builds as a CLAP plugin and as a VST3 plugin. AU and AAX are not supported.
 
 ## Repository layout
 
@@ -34,7 +27,6 @@ vst/
                       # code, and background task execution, using nih_plug
     composer-ui/      # the plugin window's UI state and rendering, using egui
   xtask/                # build script that creates the plugin bundles
-  TODO.md               # the project plan
 ```
 
 ## Quick start with `make`
@@ -69,8 +61,7 @@ sudo apt-get install libasound2-dev libjack-jackd2-dev libxcb1-dev \
   libxcb-shape0-dev libxcb-xfixes0-dev
 ```
 
-The "Save as .mid" file dialog, added in Phase 2, uses the `rfd` crate. With `rfd`'s default features, its Linux backend talks to the desktop's XDG desktop portal over D-Bus, so it needs no extra development package at build time. It does need a portal backend running on the desktop at run time (for example `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`), which most Linux desktop environments already include. This has not been confirmed on a real Linux desktop yet; see `TODO.md`, section 11.
-
+The "Save as .mid" and "Load .mid..." file dialogs use the `rfd` crate. With `rfd`'s default features, its Linux backend talks to the desktop's XDG desktop portal over D-Bus, so it needs no extra development package at build time. It does need a portal backend running on the desktop at run time (for example `xdg-desktop-portal-gtk` or `xdg-desktop-portal-kde`), which most Linux desktop environments already include.
 Other Linux distributions need the same libraries, under different package names.
 
 ## Build the code
@@ -152,7 +143,7 @@ You can check the plugin bundles with two free command-line tools. This is usefu
   clap-validator validate target/bundled/composer-plugin.clap
   ```
 
-Known result at the current stage: `clap-validator` reports 2 failed tests out of 32. Both are explained in `TODO.md`, section 11. Neither one blocks development.
+Known result: `clap-validator` reports 2 failed tests out of 32. One failure comes from the `nih_plug` state loader (`state-invalid-random`). The other is a divide-by-zero bug in `clap-validator` itself (`param-conversions`), which happens when a plugin has no parameters. Neither one blocks development.
 
 ## Format your code before you commit
 
@@ -170,9 +161,9 @@ cargo fmt --all -- --check
 
 ## Contributing
 
-Read `TODO.md` first. It has the full plan, split into phases. Pick an unchecked item, and open a pull request when it is done.
+Pick an open issue on GitHub, and open a pull request when it is done.
 
 ## License
 
-This project uses a dual license: MIT or Apache-2.0, at your choice. See `LICENSE-MIT` and `LICENSE-APACHE` for the full text, and `TODO.md`, section 10, for what is still open (checking dependency licenses, and a clear statement that users own their generated MIDI files).
+This project uses a dual license: MIT or Apache-2.0, at your choice. See `LICENSE-MIT` and `LICENSE-APACHE` for the full text.
 
